@@ -21,7 +21,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: aroum/dmk
-          path: dmk-firmware
+          path: dmk
           submodules: recursive
 
       - name: Install Toolchain and Dependencies
@@ -35,17 +35,17 @@ jobs:
       - name: Build Firmware
         run: |
           # Copy user keyboard configuration into DMK firmware tree
-          mkdir -p dmk-firmware/keyboards
-          cp -r user_config/keyboards/* dmk-firmware/keyboards/
-          
-          cd dmk-firmware
+          mkdir -p dmk/keyboards
+          cp -r user_config/keyboards/* dmk/keyboards/
+
+          cd dmk
           # Replace 'my_keyboard' and 'rp2040' with your keyboard name and target MCU
           ./build_all.sh -b my_keyboard --mcu rp2040 -c --uf2
 
       - name: Upload Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: dmk-firmware-binaries
+          name: dmk-binaries
           path: |
-            dmk-firmware/build/dmk_*
+            dmk/build/dmk_*
           if-no-files-found: error
